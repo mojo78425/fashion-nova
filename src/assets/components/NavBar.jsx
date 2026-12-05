@@ -9,18 +9,29 @@ const NavBar = () => {
                 FREE SHIPPING ON ORDERS OVER $75
             </div>
 
-            <nav className="bg-white px-6 py-5 flex justify-between items-center shadow-sm">
-                <Link to="/" className="text-2xl font-black tracking-tight">
+            <nav className="bg-white px-3 sm:px-6 py-4 sm:py-5 flex flex-col sm:flex-row justify-between items-center gap-4 shadow-sm">
+
+                <Link
+                    to="/"
+                    className="text-xl sm:text-2xl font-black tracking-tight"
+                >
                     FASHION NOVA
                 </Link>
 
-                <div className="flex gap-6 text-sm font-semibold">
-                    <Link to="/">HOME</Link>
-                    <Link to="/new-in">NEW IN</Link>
-                    <Link to="/clothing">CLOTHING</Link>
-                    <Link to="/jeans">JEANS</Link>
-                    <Link to="/dresses">DRESSES</Link>
+                <div className="flex flex-wrap justify-center gap-x-4 gap-y-3 sm:gap-6 text-xs sm:text-sm font-semibold">
+
+
+
+                    <Link to="/new-in" className="hover:text-gray-500">NEW IN</Link>
+
+                    <Link to="/clothing" className="hover:text-gray-500">CLOTHING</Link>
+
+                    <Link to="/jeans" className="hover:text-gray-500">JEANS</Link>
+
+                    <Link to="/dresses" className="hover:text-gray-500">DRESSES</Link>
+
                 </div>
+
             </nav>
 
         </div>

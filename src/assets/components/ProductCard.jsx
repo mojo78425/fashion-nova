@@ -15,7 +15,7 @@ const ProductCard = ({ product }) => {
                 <img
                     src={product.image}
                     alt={product.name}
-                    className="w-full h-[420px] md:h-[480px] object-cover transition-opacity duration-500"
+                    className="w-full h-[260px] sm:h-[340px] md:h-[480px] object-cover transition-opacity duration-500"
                 />
 
                 {product.hoverImage && (
@@ -27,13 +27,13 @@ const ProductCard = ({ product }) => {
                 )}
 
                 {/* Add to Bag Size Panel */}
-                <div className="absolute bottom-0 left-0 right-0 bg-white/95 p-3 shadow-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute bottom-0 left-0 right-0 bg-white/95 p-2 sm:p-3 shadow-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
 
                     <p className="font-semibold text-sm mb-3">
                         Add to Bag
                     </p>
 
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-1 sm:gap-2">
                         {sizes.map((size) => (
                             <button
                                 key={size}
@@ -60,7 +60,7 @@ const ProductCard = ({ product }) => {
 
             {/* Product Details */}
             <div className="pt-4 pb-6">
-                <h3 className="text-sm md:text-base font-semibold uppercase tracking-wide">
+                <h3 className="text-xs sm:text-sm md:text-base font-semibold uppercase tracking-wide">
                     {product.name}
                 </h3>
 
@@ -68,7 +68,7 @@ const ProductCard = ({ product }) => {
                     ${Number(product.price).toFixed(2)}
                 </p>
 
-                <p className="text-xs text-gray-500 mt-2 leading-relaxed">
+                <p className="text-[11px] sm:text-xs text-gray-500 mt-2 leading-relaxed">
                     {product.description}
                 </p>
             </div>

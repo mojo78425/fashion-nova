@@ -107,6 +107,7 @@ const CategoryPage = ({
     const [selectedSize, setSelectedSize] = useState('')
     const [selectedColor, setSelectedColor] = useState('')
     const [sortBy, setSortBy] = useState('featured')
+    const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
     const categoryTiles = categoryTilesByPage[title] || categoryTilesByPage.Clothing
 
     const filteredProducts = products
@@ -131,7 +132,7 @@ const CategoryPage = ({
 
                 {/* LEFT FILTER SIDEBAR */}
                 {showSidebar && (
-                    <aside className="w-full md:w-[280px] shrink-0 px-6 py-8 md:border-r border-gray-100 md:sticky md:top-[136px] md:self-start md:h-[calc(100vh-136px)] md:overflow-y-auto">
+                    <aside className={`${mobileFiltersOpen ? 'block' : 'hidden'} md:block w-full md:w-[280px] shrink-0 px-4 sm:px-6 py-6 md:py-8 md:border-r border-gray-100 md:sticky md:top-[136px] md:self-start md:h-[calc(100vh-136px)] md:overflow-y-auto`}>
 
                         <div className="flex justify-between items-center mb-8">
                             <h2 className="text-sm font-semibold">Refine by</h2>
@@ -247,7 +248,18 @@ const CategoryPage = ({
                 <main className="flex-1 min-w-0 px-4 md:px-6 py-6">
 
                     {/* Category Image Row */}
-                    <div className="flex gap-1 overflow-x-auto mb-10 pb-2">
+                    {/* Mobile Filter Button */}
+                    {showSidebar && (
+                        <button
+                            onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
+                            className="md:hidden w-full border border-gray-300 py-3 mb-6 text-sm font-semibold"
+                        >
+                            {mobileFiltersOpen ? 'CLOSE FILTERS −' : 'FILTER PRODUCTS +'}
+                        </button>
+                    )}
+
+                    {/* Category Image Row */}
+                    <div className="flex gap-2 overflow-x-auto mb-8 md:mb-10 pb-2">
                         {categoryTiles.map((tile) => (
                             <div
                                 key={tile.name}
@@ -256,7 +268,7 @@ const CategoryPage = ({
                                 <img
                                     src={tile.image}
                                     alt={tile.name}
-                                    className="w-full h-[180px] md:h-[220px] object-cover"
+                                    className="w-full h-[140px] sm:h-[180px] md:h-[220px] object-cover"
                                 />
                                 <p className="text-sm mt-3 font-medium">
                                     {tile.name}
@@ -305,7 +317,7 @@ const CategoryPage = ({
                     </div>
 
                     {/* First Four Products */}
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-2 md:gap-x-3 gap-y-8">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-2 sm:gap-x-3 gap-y-6 sm:gap-y-8">
                         {firstFour.map((product) => (
                             <ProductCard
                                 key={product.id}
