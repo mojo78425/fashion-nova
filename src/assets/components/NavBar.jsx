@@ -15,7 +15,8 @@ const NavBar = () => {
                 </Link>
 
                 <div className="flex gap-6 text-sm font-semibold">
-                    <Link to="/">NEW IN</Link>
+                    <Link to="/">HOME</Link>
+                    <Link to="/new-in">NEW IN</Link>
                     <Link to="/clothing">CLOTHING</Link>
                     <Link to="/jeans">JEANS</Link>
                     <Link to="/dresses">DRESSES</Link>

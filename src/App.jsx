@@ -40,7 +40,10 @@ function App() {
           path="/dresses"
           element={<Dresses key="dresses" />}
         />
+        
+        <Route path="/new-in" element={<NewIn />} />
       </Routes>
+      
 
       <Footer />
     </BrowserRouter>
